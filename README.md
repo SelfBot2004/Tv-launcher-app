@@ -1,1 +1,39 @@
-# Tv-launcher-app
+# Veylora Mobile
+
+**An independent Android utility and media hub.**
+
+Veylora Mobile is a native Kotlin and Jetpack Compose app. It is developed and built in this repository independently of Veylora TV. It is a normal Android app and does not replace the phone's Home screen.
+
+## Current implementation
+
+- Independent mobile dashboard and navigation.
+- Film and TV catalogue with search and filters.
+- Locally saved media list.
+- Offline scratchpad with automatic local saving.
+- Dark, restrained interface with cyan accents.
+
+The TV remote, authenticated pairing, TV screen viewing, secure file transfer, stackable CRT/VHS/film/glitch Effects Studio, media tools and wider utilities are planned, not yet implemented.
+
+## Build
+
+Open this repository in Android Studio and allow Gradle sync, then build the `app` debug variant. The project uses Android Gradle Plugin 8.7.3, Kotlin 2.0.21, Java 17 and Android SDK 35.
+
+CI uses Gradle 8.9 and builds `app:assembleDebug`.
+
+## Product principles
+
+- Useful even when no TV is paired or switched on.
+- Touch-first and accessible; never a phone-sized TV launcher clone.
+- Clean layout, clear labels, restrained colour and minimal clutter.
+- Local-first features and explicit permissions.
+- Pairing and file transfer must be authenticated and encrypted.
+- TV screen viewing requires explicit capture consent; DRM-protected content may not be available.
+- Third-party effects and assets must have verified licences and attribution.
+
+## Roadmap
+
+See [docs/MOBILE-HUB-PLAN.md](docs/MOBILE-HUB-PLAN.md).
+
+## Relationship to Veylora TV
+
+This is a separate repository, Android application and build pipeline. It does not depend on, include or build the TV launcher. The two projects may share visual identity and a documented connection protocol, but not application modules or build configuration.
