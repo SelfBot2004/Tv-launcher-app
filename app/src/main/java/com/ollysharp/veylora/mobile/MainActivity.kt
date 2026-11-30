@@ -29,6 +29,7 @@ private val Panel = Color(0xFF121E2B)
 private val PanelRaised = Color(0xFF182636)
 private val AccentFill = Color(0xFF17434A)
 private val Cyan = Color(0xFF5EF6FF)
+private val PrimaryText = Color(0xFFF4F8FB)
 private val Muted = Color(0xFF91A5B3)
 private data class MediaTitle(val title: String, val type: String) {
  val key: String get() = "$type:${title.trim().lowercase()}"
@@ -66,7 +67,7 @@ class MainActivity : ComponentActivity() {
    MaterialTheme(colorScheme = darkColorScheme(
     primary = Cyan, onPrimary = Night, secondary = Muted,
     background = Night, surface = Panel, surfaceVariant = PanelRaised,
-    primaryContainer = AccentFill, onPrimaryContainer = Color(0xFFF2F6FA),
+    primaryContainer = AccentFill, onPrimaryContainer = PrimaryText,
     onBackground = Color(0xFFF2F6FA), onSurface = Color(0xFFF2F6FA),
     onSurfaceVariant = Muted, outline = Color(0xFF344657)
    )) {
@@ -124,7 +125,7 @@ private fun HomeScreen(savedCount: Int, catalogueCount: Int, browse: () -> Unit,
    Text("MOBILE", color = Muted, fontSize = 10.sp, letterSpacing = 2.sp)
   }
   Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-   Text("Your space.", color = Color.White, fontSize = 31.sp, fontWeight = FontWeight.Bold)
+   Text("Your space.", color = PrimaryText, fontSize = 31.sp, fontWeight = FontWeight.Bold)
    Text("Media and useful tools, in one place.", color = Muted, fontSize = 14.sp)
   }
   Card(colors = CardDefaults.cardColors(containerColor = PanelRaised), shape = RoundedCornerShape(22.dp)) {
@@ -132,7 +133,7 @@ private fun HomeScreen(savedCount: Int, catalogueCount: Int, browse: () -> Unit,
     verticalArrangement = Arrangement.spacedBy(13.dp)) {
     Text("EVERYDAY HUB", color = Cyan, fontSize = 10.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold)
     Text("A few useful things, ready when you need them.", color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.SemiBold)
-    Text(catalogueCount.toString() + " media titles · " + savedCount + " saved · notes stay on this phone", color = Color(0xFFB8C8D2), fontSize = 13.sp)
+    Text(catalogueCount.toString() + " media titles · " + savedCount + " saved · notes stay on this phone", color = Muted, fontSize = 13.sp)
     Button(onClick = notes) { Text("Open quick notes") }
    }
   }
@@ -200,7 +201,7 @@ private fun LibraryScreen(items: List<MediaTitle>, toggle: (MediaTitle) -> Unit,
 private fun MediaRow(item: MediaTitle, isSaved: Boolean, toggle: () -> Unit) {
  Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(17.dp), modifier = Modifier.fillMaxWidth()) {
   Row(Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
-   Box(Modifier.size(42.dp).background(Color(0xFF17313C), RoundedCornerShape(13.dp)), contentAlignment = Alignment.Center) {
+   Box(Modifier.size(42.dp).background(AccentFill, RoundedCornerShape(13.dp)), contentAlignment = Alignment.Center) {
     Text(if (item.type == "tv") "▤" else "▶", color = Cyan, fontSize = 18.sp)
    }
    Spacer(Modifier.width(12.dp))
