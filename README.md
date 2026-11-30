@@ -4,6 +4,10 @@
 
 Veylora Mobile is a native Kotlin and Jetpack Compose app. It is developed and built in this repository independently of Veylora TV. It is a normal Android app and does not replace the phone's Home screen.
 
+## Credits and third-party assets
+
+The mobile interface, theme and launcher foreground vector are Veylora project work. The film and television catalogue contains titles and search terms, not copied posters or show artwork. The app uses Android and Jetpack Compose libraries; each dependency retains its own upstream author and licence. Wallhaven is referenced as a wallpaper provider in shared catalogue data, but the current mobile app does not fetch or display its images. The complete asset register and outstanding release licence checks are documented in **[docs/CREDITS-AND-ASSETS.md](docs/CREDITS-AND-ASSETS.md)**.
+
 ## Current implementation
 
 - Independent mobile dashboard and navigation.
