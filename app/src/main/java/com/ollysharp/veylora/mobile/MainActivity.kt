@@ -99,7 +99,7 @@ private fun VeyloraApp(catalogue: List<MediaTitle>, initialSaved: Set<String>, i
     NavigationBarItem(selected = tab == item, onClick = { tab = item },
      icon = { Text(item.glyph, fontSize = 20.sp) }, label = { Text(item.label) },
      colors = NavigationBarItemDefaults.colors(
-      selectedIconColor = Cyan, selectedTextColor = Cyan, selectedIndicatorColor = AccentFill,
+      selectedIconColor = Cyan, selectedTextColor = Cyan, indicatorColor = AccentFill,
       unselectedIconColor = Muted, unselectedTextColor = Muted
      ))
    }
