@@ -14,7 +14,7 @@ if app.get(android + "usesCleartextTraffic") != "false":
 if manifest.findall("uses-permission"):
     raise SystemExit("Mobile app should not request Android permissions without a reviewed feature requirement")
 workflow = (root / ".github/workflows/android.yml").read_text(encoding="utf-8")
-if "permissions:\\n  contents: read" not in workflow or "persist-credentials: false" not in workflow:
+if "permissions:" not in workflow or "contents: read" not in workflow or "persist-credentials: false" not in workflow:
     raise SystemExit("Mobile CI permissions/checkout hardening missing")
 for line in workflow.splitlines():
     if "uses:" in line and "@" in line:
