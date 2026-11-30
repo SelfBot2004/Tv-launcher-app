@@ -37,6 +37,8 @@ CI uses Gradle 8.9 and builds `app:assembleDebug`.
 
 See [docs/MOBILE-HUB-PLAN.md](docs/MOBILE-HUB-PLAN.md).
 
+See [the shared Veylora visual system](docs/VEYLORA-DESIGN-SYSTEM.md) for the exact palette and design rules.
+
 ## Relationship to Veylora TV
 
 This is a separate repository, Android application and build pipeline. It does not depend on, include or build the TV launcher. The two projects may share visual identity and a documented connection protocol, but not application modules or build configuration.
