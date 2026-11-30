@@ -40,7 +40,7 @@ jobs:
       - name: Check mobile security configuration
         run: python3 scripts/test-security.py
       - name: Build Veylora Mobile APK
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon :app:assembleDebug :app:assembleRelease
       - name: Upload mobile debug APK
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
