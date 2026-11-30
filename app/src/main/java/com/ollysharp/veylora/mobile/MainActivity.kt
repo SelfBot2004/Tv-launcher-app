@@ -41,8 +41,8 @@ private enum class MobileTab(val label: String, val glyph: String) {
 class MainActivity : ComponentActivity() {
  override fun onCreate(savedInstanceState: Bundle?) {
   super.onCreate(savedInstanceState)
-  window.statusBarColor = android.graphics.Color.rgb(8, 11, 18)
-  window.navigationBarColor = android.graphics.Color.rgb(8, 11, 18)
+  window.statusBarColor = android.graphics.Color.rgb(7, 9, 15)
+  window.navigationBarColor = android.graphics.Color.rgb(7, 9, 15)
   val catalogue = try {
    val raw = assets.open("wallhaven-catalog.json").bufferedReader().use { it.readText() }
    val array = JSONObject(raw).optJSONArray("titles")
@@ -157,7 +157,7 @@ private fun ActionCard(kicker: String, title: String, action: () -> Unit, modifi
 }
 
 @Composable
-private fun BrowseScreen(catalogue: List<MediaTitle>, saved: Set<String>, toggle: (String) -> Unit) {
+private fun BrowseScreen(catalogue: List<MediaTitle>, saved: Set<String>, toggle: (MediaTitle) -> Unit) {
  var query by remember { mutableStateOf("") }
  var filter by remember { mutableStateOf("all") }
  val results = catalogue.filter { (filter == "all" || it.type == filter) && it.title.contains(query, ignoreCase = true) }
