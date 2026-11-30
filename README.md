@@ -22,6 +22,8 @@ Open this repository in Android Studio and allow Gradle sync, then build the `ap
 
 CI uses Gradle 8.9 and builds `app:assembleDebug`.
 
+The [credits and asset register](docs/CREDITS-AND-ASSETS.md) records the current mobile asset provenance and release licence checks.
+
 ## Product principles
 
 - Useful even when no TV is paired or switched on.
