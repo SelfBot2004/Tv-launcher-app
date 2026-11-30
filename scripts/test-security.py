@@ -3,6 +3,7 @@ import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 manifest = ET.parse(root / "app/src/main/AndroidManifest.xml").getroot()
+gradle = (root / "app/build.gradle.kts").read_text(encoding="utf-8")
 android = "{http://schemas.android.com/apk/res/android}"
 app = manifest.find("application")
 if app is None:
@@ -11,6 +12,8 @@ if app.get(android + "allowBackup") != "false":
     raise SystemExit("Android backup must remain disabled")
 if app.get(android + "usesCleartextTraffic") != "false":
     raise SystemExit("Cleartext network traffic must remain disabled")
+if "isMinifyEnabled = true" not in gradle or "isShrinkResources = true" not in gradle:
+    raise SystemExit("Mobile release builds must enable code and resource shrinking")
 if manifest.findall("uses-permission"):
     raise SystemExit("Mobile app should not request Android permissions without a reviewed feature requirement")
 workflow = (root / ".github/workflows/android.yml").read_text(encoding="utf-8")
