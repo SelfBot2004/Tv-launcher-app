@@ -10,9 +10,11 @@ Veylora Mobile is a native Kotlin and Jetpack Compose app. It is developed and b
 - Film and TV catalogue with search and filters.
 - Locally saved media list.
 - Offline scratchpad with automatic local saving.
-- Dark, restrained interface with cyan accents.
+- Dark, restrained interface using the same navy, cyan and muted-text palette as Veylora TV.
+- Touch-friendly browsing and saved film/TV entries, with type-safe local storage.
+- Shared Veylora starter catalogue; personal saved lists and notes remain device-local and are not synced.
 
-The TV remote, authenticated pairing, TV screen viewing, secure file transfer, stackable CRT/VHS/film/glitch Effects Studio, media tools and wider utilities are planned, not yet implemented.
+TV remote control, authenticated pairing, TV screen viewing, secure file transfer, stackable CRT/VHS/film/glitch Effects Studio, media tools and wider utilities are planned, not yet implemented. The current mobile app does not claim to connect to or control Veylora TV.
 
 ## Build
 
@@ -25,6 +27,7 @@ CI uses Gradle 8.9 and builds `app:assembleDebug`.
 - Useful even when no TV is paired or switched on.
 - Touch-first and accessible; never a phone-sized TV launcher clone.
 - Clean layout, clear labels, restrained colour and minimal clutter.
+- Share the Veylora visual identity with TV while keeping mobile navigation and interaction touch-first.
 - Local-first features and explicit permissions.
 - Pairing and file transfer must be authenticated and encrypted.
 - TV screen viewing requires explicit capture consent; DRM-protected content may not be available.
