@@ -58,8 +58,9 @@ Pair using QR or a short-lived PIN with explicit confirmation on both devices. A
 - [ ] Useful standalone phone utilities that work without a TV.
 
 ### Phase 2 — Everyday utilities
-- Share-in/share-out hub, QR generation, text cleanup, local notes and device/network diagnostics.
-- Add file metadata and safe storage overview.
+- [x] Local text cleanup: trim edges, normalise whitespace, change case, remove blank lines, copy and share results.
+- [ ] Share-in/share-out hub and QR generation.
+- [ ] Device/network diagnostics, file metadata and safe storage overview.
 - Any clipboard integration must respect Android version and user action; never silently read clipboard content.
 
 ### Phase 3 — Effects Studio
@@ -101,4 +102,4 @@ Phase 7 is the authorised development endpoint. Final signing, publication and i
 
 ## Current implementation status
 
-Implemented: independent Compose dashboard, catalogue search/filtering, saved-media list and offline autosaving scratchpad. The remote, pairing, receiver, file transfer, TV screen viewing, Effects Studio, widget and power tools are not yet implemented. A screen mock-up is not considered a working feature.
+Implemented: independent Compose dashboard, catalogue search/filtering, saved-media list, offline autosaving scratchpad and local text cleanup tools (trim, whitespace normalisation, case conversion, blank-line removal, copy and share). Phase 2 is in progress. The remote, pairing, receiver, file transfer, TV screen viewing, Effects Studio, widget and remaining power tools are not yet implemented. A screen mock-up is not considered a working feature.
