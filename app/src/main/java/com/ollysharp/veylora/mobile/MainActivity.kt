@@ -275,7 +275,7 @@ private fun TextToolsScreen() {
     OutlinedButton(onClick = { applyTransform { it.lowercase() } }, modifier = Modifier.weight(1f)) { Text("lowercase") }
    }
    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    OutlinedButton(onClick = { applyTransform { it.lines().joinToString("\n") { line -> line.trim() }.filter { it.isNotEmpty() } } }, modifier = Modifier.weight(1f)) { Text("Remove blank lines") }
+    OutlinedButton(onClick = { applyTransform { it.lines().filter { line -> line.isNotBlank() }.joinToString("\n") { line -> line.trim() } } }, modifier = Modifier.weight(1f)) { Text("Remove blank lines") }
     OutlinedButton(onClick = { source = ""; result = "" }, modifier = Modifier.weight(1f)) { Text("Clear") }
    }
   }
