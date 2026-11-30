@@ -241,7 +241,7 @@ private fun SettingsScreen(catalogueCount: Int) {
   Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(20.dp)) {
    Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Text("About Veylora Mobile", color = Color.White, fontWeight = FontWeight.SemiBold)
-    Text("Version 0.2.0 · Native Android app", color = Cyan, fontSize = 12.sp)
+    Text("Version 0.2.1 · Native Android app", color = Cyan, fontSize = 12.sp)
     Text(catalogueCount.toString() + " bundled catalogue titles. Your saved list is stored locally on this phone.", color = Muted, fontSize = 13.sp, lineHeight = 19.sp)
     Text("Veylora does not replace your Android Home screen or take over the Home button.", color = Muted, fontSize = 13.sp, lineHeight = 19.sp)
    }
