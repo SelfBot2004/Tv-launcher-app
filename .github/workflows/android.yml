@@ -37,6 +37,8 @@ jobs:
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
           gradle-version: '8.9'
+      - name: Check mobile security configuration
+        run: python3 scripts/test-security.py
       - name: Build Veylora Mobile APK
         run: gradle --no-daemon :app:assembleDebug
       - name: Upload mobile debug APK
