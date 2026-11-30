@@ -1,6 +1,10 @@
 package com.ollysharp.veylora.mobile
 
 import android.os.Bundle
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -36,7 +40,7 @@ private data class MediaTitle(val title: String, val type: String) {
  val kind: String get() = if (type == "tv") "TV SERIES" else "FILM"
 }
 private enum class MobileTab(val label: String, val glyph: String) {
- Home("Home", "⌂"), Browse("Browse", "⌕"), Library("Library", "☆"), Notes("Notes", "✎"), Settings("Settings", "⚙")
+ Home("Home", "⌂"), Browse("Browse", "⌕"), Library("Library", "☆"), Notes("Notes", "✎"), Tools("Tools", "⌘"), Settings("Settings", "⚙")
 }
 
 class MainActivity : ComponentActivity() {
@@ -111,6 +115,7 @@ private fun VeyloraApp(catalogue: List<MediaTitle>, initialSaved: Set<String>, i
     MobileTab.Browse -> BrowseScreen(catalogue, saved.toSet(), ::toggle)
     MobileTab.Library -> LibraryScreen(catalogue.filter { saved.contains(it.key) }, ::toggle, { tab = MobileTab.Browse })
     MobileTab.Notes -> NotesScreen(noteText) { noteText = it; persistNote(it) }
+    MobileTab.Tools -> TextToolsScreen()
     MobileTab.Settings -> SettingsScreen(catalogue.size)
    }
   }
@@ -232,6 +237,79 @@ private fun NotesScreen(note: String, onNoteChange: (String) -> Unit) {
    maxLines = 12
   )
   Text("Saved automatically on this device. No account or TV connection required.", color = Muted, fontSize = 11.sp, lineHeight = 16.sp)
+ }
+}
+
+
+@Composable
+private fun TextToolsScreen() {
+ var source by remember { mutableStateOf("") }
+ var result by remember { mutableStateOf("") }
+ val context = LocalContext.current
+ fun applyTransform(transform: (String) -> String) {
+  result = transform(source)
+ }
+ Column(
+  Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp),
+  verticalArrangement = Arrangement.spacedBy(14.dp)
+ ) {
+  Text("Text tools", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+  Text("Clean up text locally, then copy or share the result.", color = Muted, fontSize = 13.sp)
+  OutlinedTextField(
+   value = source,
+   onValueChange = { source = it },
+   modifier = Modifier.fillMaxWidth(),
+   label = { Text("Input text") },
+   placeholder = { Text("Paste or type text here…") },
+   minLines = 5,
+   maxLines = 10
+  )
+  Text("CLEAN UP", color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+  Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+   Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    OutlinedButton(onClick = { applyTransform { it.trim() } }, modifier = Modifier.weight(1f)) { Text("Trim edges") }
+    OutlinedButton(onClick = { applyTransform { it.replace(Regex("\\s+"), " ").trim() } }, modifier = Modifier.weight(1f)) { Text("Fix spacing") }
+   }
+   Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    OutlinedButton(onClick = { applyTransform { it.uppercase() } }, modifier = Modifier.weight(1f)) { Text("UPPERCASE") }
+    OutlinedButton(onClick = { applyTransform { it.lowercase() } }, modifier = Modifier.weight(1f)) { Text("lowercase") }
+   }
+   Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    OutlinedButton(onClick = { applyTransform { it.lines().joinToString("\n") { line -> line.trim() }.filter { it.isNotEmpty() } } }, modifier = Modifier.weight(1f)) { Text("Remove blank lines") }
+    OutlinedButton(onClick = { source = ""; result = "" }, modifier = Modifier.weight(1f)) { Text("Clear") }
+   }
+  }
+  Text("RESULT", color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
+  OutlinedTextField(
+   value = result,
+   onValueChange = { result = it },
+   modifier = Modifier.fillMaxWidth(),
+   placeholder = { Text("Your cleaned text will appear here.") },
+   minLines = 4,
+   maxLines = 10
+  )
+  Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+   Button(
+    onClick = {
+     val clipboard = context.getSystemService(ClipboardManager::class.java)
+     clipboard?.setPrimaryClip(ClipData.newPlainText("Veylora text", result))
+    },
+    enabled = result.isNotBlank(),
+    modifier = Modifier.weight(1f)
+   ) { Text("Copy result") }
+   OutlinedButton(
+    onClick = {
+     val intent = Intent(Intent.ACTION_SEND).apply {
+      type = "text/plain"
+      putExtra(Intent.EXTRA_TEXT, result)
+     }
+     context.startActivity(Intent.createChooser(intent, "Share text"))
+    },
+    enabled = result.isNotBlank(),
+    modifier = Modifier.weight(1f)
+   ) { Text("Share") }
+  }
+  Text("Processing happens on this device. Veylora does not upload the text.", color = Muted, fontSize = 11.sp)
  }
 }
 
