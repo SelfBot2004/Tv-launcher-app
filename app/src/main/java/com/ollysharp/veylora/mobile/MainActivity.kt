@@ -90,13 +90,14 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun VeyloraApp(catalogue: List<MediaTitle>, initialSaved: Set<String>, initialNote: String, persist: (Set<String>) -> Unit, persistNote: (String) -> Unit) {
  var tab by remember { mutableStateOf(MobileTab.Home) }
+ var toolsPage by remember { mutableStateOf(false) }
  var noteText by remember { mutableStateOf(initialNote) }
  val saved = remember { mutableStateListOf<String>().apply { addAll(initialSaved) } }
  fun toggle(item: MediaTitle) {
   if (saved.contains(item.key)) saved.remove(item.key) else saved.add(item.key)
   persist(saved.toSet())
  }
- BackHandler(enabled = tab != MobileTab.Home) { tab = MobileTab.Home }
+ BackHandler(enabled = toolsPage || tab != MobileTab.Home) { if (toolsPage) toolsPage = false else tab = MobileTab.Home }
  Scaffold(containerColor = Night, contentWindowInsets = WindowInsets.systemBars, bottomBar = {
   NavigationBar(containerColor = Panel, tonalElevation = 0.dp) {
    MobileTab.entries.forEach { item ->
@@ -115,7 +116,7 @@ private fun VeyloraApp(catalogue: List<MediaTitle>, initialSaved: Set<String>, i
     MobileTab.Browse -> BrowseScreen(catalogue, saved.toSet(), ::toggle)
     MobileTab.Library -> LibraryScreen(catalogue.filter { saved.contains(it.key) }, ::toggle, { tab = MobileTab.Browse })
     MobileTab.Notes -> NotesScreen(noteText) { noteText = it; persistNote(it) }
-    MobileTab.Tools -> TextToolsScreen()
+    MobileTab.Tools -> if (toolsPage) EffectsStudioScreen { toolsPage = false } else TextToolsScreen { toolsPage = true }
     MobileTab.QR -> QrToolsScreen()
     MobileTab.Settings -> SettingsScreen(catalogue.size)
    }
@@ -243,7 +244,7 @@ private fun NotesScreen(note: String, onNoteChange: (String) -> Unit) {
 
 
 @Composable
-private fun TextToolsScreen() {
+private fun TextToolsScreen(onOpenEffects: () -> Unit) {
  var source by remember { mutableStateOf("") }
  var result by remember { mutableStateOf("") }
  val context = LocalContext.current
@@ -256,6 +257,7 @@ private fun TextToolsScreen() {
  ) {
   Text("Text tools", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
   Text("Clean up text locally, then copy or share the result.", color = Muted, fontSize = 13.sp)
+  OutlinedButton(onClick = onOpenEffects, modifier = Modifier.fillMaxWidth()) { Text("Open Effects Studio · photo filters") }
   OutlinedTextField(
    value = source,
    onValueChange = { source = it },
