@@ -55,20 +55,22 @@ Pair using QR or a short-lived PIN with explicit confirmation on both devices. A
 - [x] Catalogue and saved-media list as one part of the app rather than the entire product.
 - [x] Offline autosaving scratchpad.
 - [ ] Settings, accessibility foundations and consistent empty/offline/error states.
-- [ ] Useful standalone phone utilities that work without a TV.
+- [x] Useful standalone phone utilities that work without a TV (text cleanup, QR generation and photo effects).
 
 ### Phase 2 — Everyday utilities
 - [x] Local text cleanup: trim edges, normalise whitespace, change case, remove blank lines, copy and share results.
-- [ ] Share-in/share-out hub and QR generation.
+- [x] Share text through Android Sharesheet and generate QR codes offline with ZXing.
 - [ ] Device/network diagnostics, file metadata and safe storage overview.
 - Any clipboard integration must respect Android version and user action; never silently read clipboard content.
 
 ### Phase 3 — Effects Studio
-- Effect catalogue schema, metadata and third-party licence register.
-- Image import and live preview.
-- Non-destructive ordered effect stack with per-effect controls, bypass, reorder, duplicate/remove and reset.
-- CRT, VHS, film, glitch and colour effects using original shaders or correctly licensed dependencies.
-- Before/after, undo/redo, autosave and saved presets.
+- [x] Image import through Android Photo Picker and live preview.
+- [x] Non-destructive still-image colour looks: monochrome, sepia, warm, cool and invert, with adjustable strength and reset.
+- [x] Export an edited copy to Pictures/Veylora on Android 10+; original is never overwritten.
+- [ ] Effect catalogue schema, metadata and third-party licence register.
+- [ ] Ordered effect stack with per-effect controls, bypass, reorder, duplicate/remove and reset.
+- [ ] CRT, VHS, film, glitch and colour effects using original shaders or correctly licensed dependencies.
+- [ ] Before/after, undo/redo, autosave and saved presets.
 - Video workflows after image pipeline validation; camera input only where supported.
 
 ### Phase 4 — Pairing and remote
@@ -102,4 +104,4 @@ Phase 7 is the authorised development endpoint. Final signing, publication and i
 
 ## Current implementation status
 
-Implemented: independent Compose dashboard, catalogue search/filtering, saved-media list, offline autosaving scratchpad and local text cleanup tools (trim, whitespace normalisation, case conversion, blank-line removal, copy and share). Phase 2 is in progress. The remote, pairing, receiver, file transfer, TV screen viewing, Effects Studio, widget and remaining power tools are not yet implemented. A screen mock-up is not considered a working feature.
+Implemented: independent Compose dashboard, catalogue search/filtering, saved-media list, offline autosaving scratchpad, local text cleanup, offline QR generation/text sharing and a first still-image Effects Studio with five colour looks, adjustable strength and non-destructive gallery export (Android 10+). Phase 3 is in progress. The remote, pairing, receiver, file transfer, TV screen viewing, layered effect stack, video effects, widget, QR image export and remaining power tools are not yet implemented. A screen mock-up is not considered a working feature.
