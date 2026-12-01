@@ -40,7 +40,7 @@ private data class MediaTitle(val title: String, val type: String) {
  val kind: String get() = if (type == "tv") "TV SERIES" else "FILM"
 }
 private enum class MobileTab(val label: String, val glyph: String) {
- Home("Home", "⌂"), Browse("Browse", "⌕"), Library("Library", "☆"), Notes("Notes", "✎"), Tools("Tools", "⌘"), Settings("Settings", "⚙")
+ Home("Home", "⌂"), Browse("Browse", "⌕"), Library("Library", "☆"), Notes("Notes", "✎"), Tools("Tools", "⌘"), QR("QR", "▦"), Settings("Settings", "⚙")
 }
 
 class MainActivity : ComponentActivity() {
@@ -116,6 +116,7 @@ private fun VeyloraApp(catalogue: List<MediaTitle>, initialSaved: Set<String>, i
     MobileTab.Library -> LibraryScreen(catalogue.filter { saved.contains(it.key) }, ::toggle, { tab = MobileTab.Browse })
     MobileTab.Notes -> NotesScreen(noteText) { noteText = it; persistNote(it) }
     MobileTab.Tools -> TextToolsScreen()
+    MobileTab.QR -> QrToolsScreen()
     MobileTab.Settings -> SettingsScreen(catalogue.size)
    }
   }
