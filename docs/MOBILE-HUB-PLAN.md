@@ -59,7 +59,7 @@ Pair using QR or a short-lived PIN with explicit confirmation on both devices. A
 
 ### Phase 2 — Everyday utilities
 - [x] Local text cleanup: trim edges, normalise whitespace, change case, remove blank lines, copy and share results.
-- [ ] Share-in/share-out hub and QR generation.
+- [x] Share text through Android Sharesheet and generate QR codes offline with ZXing.
 - [ ] Device/network diagnostics, file metadata and safe storage overview.
 - Any clipboard integration must respect Android version and user action; never silently read clipboard content.
 
@@ -102,4 +102,4 @@ Phase 7 is the authorised development endpoint. Final signing, publication and i
 
 ## Current implementation status
 
-Implemented: independent Compose dashboard, catalogue search/filtering, saved-media list, offline autosaving scratchpad and local text cleanup tools (trim, whitespace normalisation, case conversion, blank-line removal, copy and share). Phase 2 is in progress. The remote, pairing, receiver, file transfer, TV screen viewing, Effects Studio, widget and remaining power tools are not yet implemented. A screen mock-up is not considered a working feature.
+Implemented: independent Compose dashboard, catalogue search/filtering, saved-media list, offline autosaving scratchpad and local text cleanup tools (trim, whitespace normalisation, case conversion, blank-line removal, copy and share). Phase 2 is in progress. The remote, pairing, receiver, file transfer, TV screen viewing, Effects Studio, widget, QR image export and remaining power tools are not yet implemented. A screen mock-up is not considered a working feature.
