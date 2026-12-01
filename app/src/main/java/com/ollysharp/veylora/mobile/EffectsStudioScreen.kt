@@ -26,6 +26,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private enum class PhotoLook(val label: String) { Original("Original"), Mono("Monochrome"), Sepia("Sepia"), Warm("Warm"), Cool("Cool"), Invert("Invert") }
 
@@ -56,9 +58,7 @@ fun EffectsStudioScreen(onBack: () -> Unit) {
         } catch (_: Exception) { message = "Couldn't load that photo." }
     }
 
-    fun render() {
-        val source = original ?: return
-        val amount = intensity
+    fun render(source: Bitmap, look: PhotoLook, amount: Float): Bitmap {
         val pixels = IntArray(source.width * source.height)
         source.getPixels(pixels, 0, source.width, 0, 0, source.width, source.height)
         for (i in pixels.indices) {
@@ -68,7 +68,7 @@ fun EffectsStudioScreen(onBack: () -> Unit) {
             val g = AndroidColor.green(c).toFloat()
             val b = AndroidColor.blue(c).toFloat()
             val grey = .299f * r + .587f * g + .114f * b
-            val target = when (selected) {
+            val target = when (look) {
                 PhotoLook.Original -> floatArrayOf(r, g, b)
                 PhotoLook.Mono -> floatArrayOf(grey, grey, grey)
                 PhotoLook.Sepia -> floatArrayOf((.393f*r+.769f*g+.189f*b).coerceAtMost(255f), (.349f*r+.686f*g+.168f*b).coerceAtMost(255f), (.272f*r+.534f*g+.131f*b).coerceAtMost(255f))
@@ -81,10 +81,15 @@ fun EffectsStudioScreen(onBack: () -> Unit) {
                 (g+(target[1]-g)*amount).toInt().coerceIn(0,255),
                 (b+(target[2]-b)*amount).toInt().coerceIn(0,255))
         }
-        preview = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888).apply { setPixels(pixels,0,source.width,0,0,source.width,source.height) }
+        return Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888).apply { setPixels(pixels,0,source.width,0,0,source.width,source.height) }
     }
 
-    LaunchedEffect(original, selected, intensity) { if (original != null) render() }
+    LaunchedEffect(original, selected, intensity) {
+        val source = original
+        val look = selected
+        val amount = intensity
+        if (source != null) preview = withContext(Dispatchers.Default) { render(source, look, amount) }
+    }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
